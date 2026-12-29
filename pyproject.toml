@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-sopslattice"
+version = "1.0.0"
+description = "Offline SOPS .sops.yaml creation-rule, Shamir quorum, recipient-drift and post-quantum age migration oracle with SARIF 2.1.0 CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [
+  { name = "Baysöz Labs", email = "baysozlabs@proton.me" },
+]
+maintainers = [
+  { name = "Baysöz Labs", email = "baysozlabs@proton.me" },
+]
+keywords = ["sops", "age", "post-quantum", "devops-platform", "secrets", "sarif", "shamir"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = ["PyYAML>=6.0.2"]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-sopslattice"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-sopslattice"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-sopslattice/issues"
+
+[project.scripts]
+sopslattice = "sopslattice.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sopslattice"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

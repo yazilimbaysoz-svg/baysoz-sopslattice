@@ -1,0 +1,14 @@
+# Baysöz Labs <baysozlabs@proton.me> — reproducible adversarial example config
+creation_rules:
+  - path_regex: '^secrets[\\/]prod[\\/].*\.yaml$'
+    key_groups:
+      - age:
+          - age1zvkyg2lqzraa2lnjvqej32nkuu0ues2s82hzrye869xeexvn73equnujwj
+          - age1qgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqc54sr4
+      - age:
+          - age1qvqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq7j9xe2
+    shamir_threshold: 2
+  - path_regex: ^secrets/staging/.*\.yaml$
+    age: age1zvkyg2lqzraa2lnjvqej32nkuu0ues2s82hzrye869xeexvn73equnujwj
+  - path_regex: ""
+    age: age1qgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqc54sr4
